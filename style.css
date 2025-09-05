@@ -1,0 +1,378 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0c0c2e 0%, #1a1a4a 50%, #2d2d5f 100%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#gameContainer {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    padding: 20px;
+}
+
+#gameTitle h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#gameTitle h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#gameHUD {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #4ecdc4;
+}
+
+.hud-item {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.hud-item span:first-child {
+    color: #ffd700;
+}
+
+.hud-item span:last-child {
+    color: #4ecdc4;
+}
+
+#gameCanvas {
+    border: 3px solid #4ecdc4;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #000428 0%, #004e92 100%);
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+    display: block;
+    margin: 0 auto;
+}
+
+#gameControls {
+    margin-top: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #ff6b6b;
+}
+
+#gameControls p {
+    margin: 5px 0;
+    font-size: 1.1em;
+}
+
+#gameControls strong {
+    color: #ffd700;
+}
+
+#gameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    border: 3px solid #ffd700;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+#gameOver h2 {
+    color: #ffd700;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+#gameOver p {
+    margin: 10px 0;
+    font-size: 1.3em;
+}
+
+#startScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    border: 3px solid #4ecdc4;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(78, 205, 196, 0.5);
+    max-width: 500px;
+}
+
+#startScreen h3 {
+    color: #4ecdc4;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+}
+
+#startScreen p {
+    margin: 15px 0;
+    font-size: 1.2em;
+    line-height: 1.5;
+}
+
+button {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.3em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Animações */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#gameTitle h1 {
+    animation: pulse 2s infinite;
+}
+
+/* Responsividade */
+@media (max-width: 850px) {
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    #gameTitle h1 {
+        font-size: 2em;
+    }
+    
+    #gameTitle h2 {
+        font-size: 1.2em;
+    }
+    
+    #gameHUD {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+
+/* Estilos para a Enciclopédia Galáctica */
+#encyclopedia {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #4ecdc4;
+    text-align: left;
+    box-shadow: 0 0 30px rgba(78, 205, 196, 0.5);
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    width: 90%;
+}
+
+#encyclopedia h3 {
+    color: #4ecdc4;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+.fact-section {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: rgba(78, 205, 196, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid #4ecdc4;
+}
+
+.fact-section h4 {
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.fact-section h5 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.fact-section p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.fact-section ul {
+    padding-left: 20px;
+}
+
+.fact-section li {
+    margin-bottom: 8px;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+.debris-type {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #ff6b6b;
+}
+
+#encyclopedia button {
+    display: block;
+    margin: 20px auto 0;
+    background: linear-gradient(45deg, #4ecdc4, #45b7d1);
+}
+
+#encyclopedia button:hover {
+    background: linear-gradient(45deg, #45b7d1, #4ecdc4);
+}
+
+/* Scrollbar personalizada para a enciclopédia */
+#encyclopedia::-webkit-scrollbar {
+    width: 8px;
+}
+
+#encyclopedia::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+#encyclopedia::-webkit-scrollbar-thumb {
+    background: #4ecdc4;
+    border-radius: 4px;
+}
+
+#encyclopedia::-webkit-scrollbar-thumb:hover {
+    background: #45b7d1;
+}
+
+/* Responsividade para a enciclopédia */
+@media (max-width: 768px) {
+    #encyclopedia {
+        width: 95%;
+        padding: 20px;
+        max-height: 85vh;
+    }
+    
+    #encyclopedia h3 {
+        font-size: 1.5em;
+    }
+    
+    .fact-section h4 {
+        font-size: 1.2em;
+    }
+    
+    .fact-section h5 {
+        font-size: 1em;
+    }
+}
+
+
+/* Estilos para notificações educativas */
+.debris-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    animation: slideIn 0.5s ease-out, slideOut 0.5s ease-in 2.5s;
+    max-width: 300px;
+}
+
+.notification-content h4 {
+    margin: 0 0 8px 0;
+    font-size: 1.1em;
+    color: #ffd700;
+}
+
+.notification-content p {
+    margin: 0;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+/* Responsividade para notificações */
+@media (max-width: 768px) {
+    .debris-notification {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
+

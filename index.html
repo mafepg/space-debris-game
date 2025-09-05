@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardiões da Galáxia - Missão Limpeza Espacial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameTitle">
+            <h1>🚀 Guardiões da Galáxia 🌌</h1>
+            <h2>Missão Limpeza Espacial</h2>
+        </div>
+        
+        <div id="gameHUD">
+            <div class="hud-item">
+                <span>Pontuação: </span>
+                <span id="score">0</span>
+            </div>
+            <div class="hud-item">
+                <span>Vidas: </span>
+                <span id="lives">3</span>
+            </div>
+            <div class="hud-item">
+                <span>Lixo Coletado: </span>
+                <span id="collected">0</span>
+            </div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div id="gameControls">
+            <p><strong>Controles:</strong></p>
+            <p>🎮 Use as setas do teclado para mover a nave</p>
+            <p>⚡ Pressione ESPAÇO para ativar o raio trator</p>
+            <p>🎯 Colete o lixo espacial para ganhar pontos!</p>
+        </div>
+
+        <div id="gameOver" class="hidden">
+            <h2>Missão Concluída!</h2>
+            <p>Sua pontuação final: <span id="finalScore">0</span></p>
+            <p>Lixo espacial coletado: <span id="finalCollected">0</span></p>
+            <button onclick="restartGame()">🚀 Nova Missão</button>
+        </div>
+
+        <div id="startScreen">
+            <h3>🌍 Proteja a Terra do Lixo Espacial! 🌍</h3>
+            <p>Você é um Guardião da Galáxia! Sua missão é limpar o espaço ao redor da Terra.</p>
+            <p>Colete satélites antigos, pedaços de foguetes e outros detritos espaciais!</p>
+            <button onclick="startGame()">🚀 Iniciar Missão</button>
+            <button onclick="showEncyclopedia()">📚 Enciclopédia Galáctica</button>
+        </div>
+
+        <div id="encyclopedia" class="hidden">
+            <h3>📚 Enciclopédia Galáctica - Dados da NASA</h3>
+            <div id="encyclopediaContent">
+                <div class="fact-section">
+                    <h4>🚀 O que é Lixo Espacial?</h4>
+                    <p>Lixo espacial são objetos feitos pelo homem que não funcionam mais e ficam orbitando a Terra. Isso inclui satélites antigos, pedaços de foguetes e até flocos de tinta!</p>
+                </div>
+                
+                <div class="fact-section">
+                    <h4>⚡ Fatos Impressionantes da NASA:</h4>
+                    <ul>
+                        <li>🏃‍♂️ O lixo espacial viaja a 28.000 km/h - mais rápido que uma bala!</li>
+                        <li>🔢 Existem mais de 34.000 pedaços de lixo maiores que 10 cm sendo rastreados</li>
+                        <li>👨‍🚀 A NASA monitora o espaço 24h por dia para proteger astronautas</li>
+                        <li>🛰️ O primeiro lixo espacial foi criado em 1957 com o primeiro satélite</li>
+                        <li>🧹 Cientistas estão criando "aspiradores espaciais" para limpar o espaço!</li>
+                    </ul>
+                </div>
+
+                <div class="fact-section">
+                    <h4>🌌 Tipos de Lixo Espacial:</h4>
+                    <div class="debris-type">
+                        <h5>🔧 Fragmentos de Foguete</h5>
+                        <p>Pedaços de foguetes usados para levar satélites ao espaço. Alguns são do tamanho de um ônibus escolar!</p>
+                    </div>
+                    <div class="debris-type">
+                        <h5>📡 Satélites Desativados</h5>
+                        <p>Satélites que pararam de funcionar. Existem milhares desses "fantasmas espaciais" orbitando a Terra!</p>
+                    </div>
+                    <div class="debris-type">
+                        <h5>🎨 Flocos de Tinta</h5>
+                        <p>Pequenos pedaços de tinta que se soltaram de naves. Mesmo pequenos, são perigosos pela alta velocidade!</p>
+                    </div>
+                </div>
+
+                <div class="fact-section">
+                    <h4>🌍 Por que é Importante Limpar o Espaço?</h4>
+                    <p>O lixo espacial pode:</p>
+                    <ul>
+                        <li>🛰️ Danificar satélites que usamos para GPS e comunicação</li>
+                        <li>👨‍🚀 Colocar astronautas em perigo</li>
+                        <li>🚀 Dificultar futuras missões espaciais</li>
+                        <li>💥 Criar ainda mais lixo quando colidem entre si</li>
+                    </ul>
+                </div>
+
+                <div class="fact-section">
+                    <h4>🔬 Como a NASA Ajuda?</h4>
+                    <p>A NASA tem programas especiais para:</p>
+                    <ul>
+                        <li>📡 Rastrear todos os pedaços de lixo espacial</li>
+                        <li>⚠️ Avisar quando há risco de colisão</li>
+                        <li>🧪 Pesquisar formas de remover o lixo do espaço</li>
+                        <li>📚 Educar pessoas sobre o problema</li>
+                    </ul>
+                </div>
+            </div>
+            <button onclick="hideEncyclopedia()">🚀 Voltar ao Jogo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
